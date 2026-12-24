@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="style-src 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com lc.getunicorn.org; default-src; object-src 'none'; script-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com; base-uri 'none'; img-src 'self' data: https:; connect-src; form-action 'none'; upgrade-insecure-requests">
   <title>AI camisto · 포천일고 경영금융과 자료 모음</title>
   <meta name="description" content="경영금융교과에 필요한 자료 심심해서 만들어봄 — AI camisto · 포천일고 경영금융과 프로그램 안내">
-  <script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=12691"></script><link rel="preconnect" href="https://fonts.googleapis.com">
+  <script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=13928"></script><link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -732,32 +732,51 @@
       flex: 1;
     }
 
-    .card-cta {
-      width: 100%;
-      height: 40px;
-      border: none;
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
+    }
+
+    .card-btn {
+      height: 38px;
+      padding: 0 10px;
       border-radius: 999px;
-      background: var(--pill-dark);
-      color: #fff;
-      font-size: 13.5px;
+      border: 1.5px solid transparent;
+      font-size: 12.8px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.22s var(--ease-spring);
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.22s var(--ease-spring);
     }
 
-    .card-cta .arrow {
-      display: inline-block;
-      transition: transform 0.22s var(--ease-spring);
+    .card-btn:active { transform: scale(0.97); }
+
+    .card-btn.guide {
+      background: #f5f4f0;
+      border-color: rgba(17, 18, 21, 0.16);
+      color: var(--ink);
     }
 
-    .card:hover .card-cta { background: var(--accent); }
-    .card:hover .card-cta .arrow { transform: translateX(4px); }
-    .card-cta:active { transform: scale(0.975); }
+    .card-btn.guide:hover {
+      background: #eceae3;
+      border-color: var(--ink);
+    }
+
+    .card-btn.launch {
+      background: var(--pill-dark);
+      color: #fff;
+    }
+
+    .card-btn.launch:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
 
     .empty-msg {
       grid-column: 1 / -1;
@@ -770,53 +789,53 @@
       font-weight: 600;
     }
 
-    /* Detail Modal Sheet (Editorial Preview + 문제/시도/결과) */
+    /* Compact Detail Modal Sheet (~1/2 size, clean & scannable) */
     .detail-backdrop {
       position: fixed;
       inset: 0;
       z-index: 110;
       display: none;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      padding: 28px 18px;
+      padding: 16px;
       background: rgba(17, 18, 21, 0.48);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      overflow-y: auto;
     }
 
     .detail-backdrop.open { display: flex; }
 
     .detail-sheet {
       width: 100%;
-      max-width: 860px;
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
       background: #ffffff;
-      border-radius: 20px;
+      border-top: 4px solid var(--card-top);
+      border-radius: 16px;
       box-shadow: var(--shadow-modal);
-      padding: 40px 46px 46px;
+      padding: 20px 22px 22px;
       position: relative;
-      margin: auto 0;
-      animation: modalIn 0.24s var(--ease-spring);
+      animation: modalIn 0.22s var(--ease-spring);
     }
 
-    @media (max-width: 680px) {
-      .detail-backdrop { padding: 14px 10px; }
-      .detail-sheet { padding: 24px 20px 30px; border-radius: 16px; }
+    @media (max-width: 560px) {
+      .detail-backdrop { padding: 12px; }
+      .detail-sheet { padding: 18px 16px 20px; border-radius: 14px; }
     }
 
     .detail-close {
-      position: sticky;
-      top: 0;
-      float: right;
-      margin: -14px -16px 0 0;
+      position: absolute;
+      top: 14px;
+      right: 14px;
       z-index: 5;
-      width: 38px;
-      height: 38px;
+      width: 30px;
+      height: 30px;
       border: none;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
+      background: #f2f0eb;
       color: var(--ink-2);
-      font-size: 22px;
+      font-size: 18px;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -826,65 +845,50 @@
     }
 
     .detail-close:hover {
-      background: #f2f0eb;
+      background: #e5e1d8;
       color: var(--ink);
       transform: rotate(90deg);
     }
 
-    @media (max-width: 680px) {
-      .detail-close { margin: -8px -6px 0 0; }
-    }
-
     .detail-kicker {
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-3);
-      margin-bottom: 10px;
+      margin: 0 34px 5px 0;
       letter-spacing: -0.01em;
     }
 
     .detail-title {
-      margin: 0 0 14px;
+      margin: 0 34px 6px 0;
       font-family: var(--font-display);
-      font-size: clamp(30px, 4.2vw, 44px);
+      font-size: clamp(22px, 3.2vw, 27px);
       font-weight: 400;
       letter-spacing: -0.015em;
-      line-height: 1.16;
+      line-height: 1.2;
       color: var(--ink);
       word-break: keep-all;
     }
 
     .detail-sub {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--ink-2);
-      word-break: keep-all;
-    }
-
-    @media (max-width: 680px) {
-      .detail-sub { font-size: 15.5px; }
-    }
-
-    .detail-updated {
-      margin: 0 0 24px;
+      margin: 0 0 12px;
       font-size: 13.5px;
       font-weight: 500;
-      color: #878a92;
+      line-height: 1.48;
+      color: var(--ink-2);
+      word-break: keep-all;
     }
 
     .detail-inclass {
       display: flex;
       align-items: baseline;
-      gap: 14px;
-      padding: 15px 20px;
-      border-radius: 10px;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
       background: #f3f2ee;
-      margin-bottom: 24px;
-      font-size: 14.5px;
-      line-height: 1.58;
+      margin-bottom: 12px;
+      font-size: 12.8px;
+      line-height: 1.5;
       color: var(--ink);
       word-break: keep-all;
     }
@@ -895,33 +899,33 @@
       color: var(--ink);
     }
 
-    @media (max-width: 560px) {
-      .detail-inclass { flex-direction: column; gap: 4px; padding: 13px 15px; }
+    @media (max-width: 440px) {
+      .detail-inclass { flex-direction: column; gap: 2px; }
     }
 
     .detail-cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 14px;
     }
 
     .detail-cta-main {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .detail-access-note {
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--ink-3);
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -929,12 +933,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      height: 48px;
-      padding: 0 30px;
+      gap: 5px;
+      height: 38px;
+      padding: 0 20px;
       border-radius: 999px;
       border: 1.5px solid transparent;
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.2s var(--ease-spring), background 0.18s ease, border-color 0.18s ease;
@@ -942,19 +946,20 @@
 
     .btn-pill:active { transform: scale(0.97); }
     .btn-pill.solid { background: var(--pill-dark); color: #fff; }
-    .btn-pill.solid:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-pill.solid:hover { background: var(--accent); transform: translateY(-1px); }
     .btn-pill.outline { background: #fff; border-color: rgba(17, 18, 21, 0.22); color: var(--ink); }
-    .btn-pill.outline:hover { border-color: var(--ink); transform: translateY(-2px); }
-    .btn-pill.sm { height: 38px; padding: 0 16px; font-size: 13px; }
+    .btn-pill.outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn-pill.sm { height: 34px; padding: 0 14px; font-size: 12.5px; }
 
     .detail-preview {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      max-height: 210px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1.5px solid rgba(17, 18, 21, 0.10);
       background: #f4f6fa;
-      margin-bottom: 28px;
+      margin-bottom: 14px;
       cursor: zoom-in;
     }
 
@@ -969,38 +974,62 @@
     .story-box {
       background: #f4f3ef;
       border-radius: 10px;
-      padding: 26px 28px;
-      margin-bottom: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-    }
-
-    @media (max-width: 600px) {
-      .story-box { padding: 20px 18px; gap: 16px; }
+      gap: 10px;
     }
 
     .story-row {
       display: grid;
-      grid-template-columns: 64px minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 10px;
       align-items: baseline;
     }
 
-    @media (max-width: 520px) {
-      .story-row { grid-template-columns: 1fr; gap: 4px; }
+    @media (max-width: 420px) {
+      .story-row { grid-template-columns: 1fr; gap: 2px; }
     }
 
     .story-label {
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--ink-3);
     }
 
     .story-text {
       margin: 0;
-      font-size: 15px;
-      line-height: 1.72;
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    /* Security Verification Guide Box (e.g., 지원이 설치/실행 보안 경고 해제) */
+    .security-box {
+      background: #fff7f2;
+      border: 1.5px solid rgba(239, 86, 36, 0.24);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .security-title {
+      margin: 0 0 7px;
+      font-size: 12.8px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .security-steps {
+      margin: 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.4px;
+      line-height: 1.54;
       color: var(--ink);
       word-break: keep-all;
     }
@@ -1008,27 +1037,27 @@
     .story-more-btn {
       border: none;
       background: transparent;
-      padding: 6px 2px;
-      font-size: 15.5px;
+      padding: 4px 2px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--ink);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: color 0.18s ease;
     }
 
     .story-more-btn:hover { color: var(--accent); }
 
     .story-more-body {
-      margin-top: 12px;
-      padding: 18px 20px;
+      margin-top: 8px;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1.5px solid rgba(17, 18, 21, 0.10);
       background: #fcfbf9;
-      font-size: 14px;
-      line-height: 1.7;
+      font-size: 12.8px;
+      line-height: 1.6;
       color: var(--ink-2);
       word-break: keep-all;
     }
@@ -1036,15 +1065,15 @@
     .story-meta-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 9px;
     }
 
     .story-chip {
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #f1efe9;
-      font-size: 12.5px;
+      font-size: 11.8px;
       font-weight: 600;
       color: var(--ink);
     }
@@ -1055,23 +1084,23 @@
     }
 
     .res-list {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid rgba(17, 18, 21, 0.08);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .res-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
       border: 1.5px solid rgba(17, 18, 21, 0.14);
       background: #ffffff;
-      font-size: 13px;
+      font-size: 12.2px;
       font-weight: 600;
     }
 
@@ -1652,12 +1681,13 @@
         updatedLabel: "2026년 12월 업데이트",
         title: "회계 영수증 분류 3D 게임",
         subtitle: "기업 사무실을 탐험하며 영수증을 자산·부채·자본으로 분류합니다.",
-        inClass: "중3 학과체험이나 회계 기초 도입 시간에 학생 PC에 띄워 바로 시작해요",
+        inClass: "중3 학과체험이나 회계 기초 도입 시간에 학생 PC에 띄워 바로 시작합니다.",
         accessNotes: ["설치 없이 브라우저에서 바로", "무료"],
-        problem: "회계 입문 수업이나 중학생 학과체험에서 자산·부채·자본 개념을 설명으로만 다루면 학생들이 금방 흥미를 잃는다.",
-        attempt: "기업 사무실 3D 공간에서 영수증을 찾아 E키로 줍고 즉시 계정과목을 분류하도록 만들었다. 캐릭터 주변에 방향 화살표와 남은 거리를 표시해 3D 조작이 처음이어도 길을 잃지 않는다.",
-        result: "별도 설치나 회원가입 없이 주소만 열면 10~20분 안에 회계 기초 분류를 스스로 체험할 수 있다.",
-        story: "조작: WASD·방향키 이동 / E키 영수증 줍기\n학생 이름이나 점수를 별도 서버에 저장하지 않아 개인정보 부담 없이 수업에 바로 활용할 수 있습니다.",
+        problem: "회계 입문 수업이나 중학생 학과체험에서 자산·부채·자본 개념을 설명으로만 다루면 학생들이 금방 흥미를 잃기 쉽습니다.",
+        attempt: "기업 사무실 3D 공간에서 영수증을 찾아 E키로 줍고 즉시 계정과목을 분류하도록 만들었습니다. 캐릭터 주변에 방향 화살표와 남은 거리를 표시해 3D 조작이 처음이어도 길을 잃지 않습니다.",
+        result: "별도 설치나 회원가입 없이 주소만 열면 10~20분 안에 회계 기초 분류를 스스로 체험할 수 있습니다.",
+        story: "조작 방법: WASD·방향키 이동 / E키 영수증 줍기\n학생 이름이나 점수를 별도 서버에 저장하지 않아 개인정보 부담 없이 수업에 바로 활용하실 수 있습니다.",
+        securityGuide: null,
         target: "중3 ~ 고1",
         duration: "10~20분",
         device: "PC 권장",
@@ -1675,12 +1705,13 @@
         updatedLabel: "2026년 12월 업데이트",
         title: "회계 심화 3D 게임 (v2)",
         subtitle: "복합 거래와 전산회계 2급·1급 수준의 분개를 단계별로 풉니다.",
-        inClass: "기초 영수증 분류를 마친 뒤 복합 거래·분개 연습 시간에 활용해요",
+        inClass: "기초 영수증 분류를 마친 뒤 복합 거래·분개 연습 시간에 활용합니다.",
         accessNotes: ["설치 없이 브라우저에서 바로", "무료"],
-        problem: "기초 계정 구분을 익힌 뒤 실제 전산회계 수준의 복합 거래로 넘어가면, 학생들이 차변·대변 조합을 낯설어한다.",
-        attempt: "기존 3D 사무실 탐험 방식은 유지하면서, 여러 계정과목이 섞인 복합 거래 영수증을 챕터별로 풀 수 있게 확장했다.",
-        result: "기초에서 전산회계 2급·1급 수준의 분개 연습까지 같은 화면 흐름으로 자연스럽게 이어갈 수 있다.",
-        story: "조작: WASD·방향키 이동 / E키 영수증 줍기\n오답이 많았던 복합 거래는 수업 마무리 시간에 칠판에서 함께 정리하면 이해가 빠릅니다.",
+        problem: "기초 계정 구분을 익힌 뒤 실제 전산회계 수준의 복합 거래로 넘어가면 학생들이 차변·대변 조합을 어려워합니다.",
+        attempt: "기존 3D 사무실 탐험 방식은 유지하면서, 여러 계정과목이 섞인 복합 거래 영수증을 챕터별로 풀 수 있도록 확장했습니다.",
+        result: "기초 개념에서 전산회계 2급·1급 수준의 분개 연습까지 같은 화면 흐름으로 자연스럽게 이어갈 수 있습니다.",
+        story: "조작 방법: WASD·방향키 이동 / E키 영수증 줍기\n오답이 많았던 복합 거래는 수업 마무리 시간에 칠판에서 함께 정리하면 이해가 빠릅니다.",
+        securityGuide: null,
         target: "고1 ~ 고2",
         duration: "15~25분",
         device: "PC 권장",
@@ -1698,12 +1729,13 @@
         updatedLabel: "2026년 12월 업데이트",
         title: "Wright",
         subtitle: "경영금융과 웹 활동 프로그램으로 바로 이동합니다.",
-        inClass: "경영금융과 수업이나 학과체험 활동 시간에 브라우저로 바로 열어요",
+        inClass: "경영금융과 수업이나 학과체험 활동 시간에 브라우저로 바로 열어 사용합니다.",
         accessNotes: ["설치 없이 브라우저에서 바로", "무료"],
-        problem: "수업 중 필요한 웹 활동을 매번 긴 주소로 안내하거나 별도 프로그램을 설치하기 번거롭다.",
-        attempt: "포천일고 경영금융과 자료 모음에서 한 번에 진입할 수 있도록 전용 안내 카드와 QR 코드를 연결했다.",
-        result: "학생들이 링크나 QR 코드만으로 빠르게 접속해 수업 활동에 바로 참여할 수 있다.",
-        story: "index.html의 PROGRAMS 배열(id: \"wright\")에서 문제·시도·결과 문구와 썸네일 경로를 실제 활동 내용에 맞게 언제든 수정할 수 있습니다.",
+        problem: "수업 중 필요한 웹 활동을 매번 긴 주소로 안내하거나 별도 프로그램을 설치하기가 번거롭습니다.",
+        attempt: "포천일고 경영금융과 자료 모음에서 한 번에 진입할 수 있도록 전용 안내 카드와 QR 코드를 연결했습니다.",
+        result: "학생들이 링크나 QR 코드만으로 빠르게 접속해 수업 활동에 바로 참여할 수 있습니다.",
+        story: "index.html의 PROGRAMS 배열(id: \"wright\")에서 문제·시도·결과 문구와 썸네일 경로를 실제 활동 내용에 맞게 언제든 수정하실 수 있습니다.",
+        securityGuide: null,
         target: "고1 ~ 고3",
         duration: "수업 맞춤",
         device: "PC · 태블릿",
@@ -1721,12 +1753,20 @@
         updatedLabel: "2026년 12월 업데이트",
         title: "경영·금융 교과 지원이",
         subtitle: "상업·경영·금융 교과 교사들이 수업·업무·학과체험 자료를 나눕니다.",
-        inClass: "상업·경영·금융 교과 선생님들이 수업·업무·학과체험 자료를 나눌 때 열어요",
+        inClass: "상업·경영·금융 교과 선생님들이 수업·업무·학과체험 자료를 나눌 때 사용합니다.",
         accessNotes: ["브라우저에서 바로", "교사용"],
-        problem: "상업·경영·금융 교과 자료와 학과체험 산출물이 여기저기 흩어져 있어 필요할 때 찾고 나누기 어렵다.",
-        attempt: "별도 유료 서버 없이 GitHub Pages와 Google Apps Script·Google Drive를 묶어 교과·업무별로 자료를 올리고 찾도록 구성했다.",
-        result: "교과 선생님들이 한 곳에서 수업·행정·학과체험 자료를 공유하고 바로 참고할 수 있다.",
-        story: "업로드 전 학생 실명·학번·연락처·얼굴 사진 등 개인정보가 포함되지 않았는지 꼭 확인해 주세요.",
+        problem: "상업·경영·금융 교과 자료와 학과체험 산출물이 여기저기 흩어져 있어 필요할 때 찾고 나누기가 어렵습니다.",
+        attempt: "별도 유료 서버 없이 GitHub Pages와 Google Apps Script·Google Drive를 묶어 교과·업무별로 자료를 올리고 찾을 수 있도록 구성했습니다.",
+        result: "교과 선생님들이 한 곳에서 수업·행정·학과체험 자료를 공유하고 바로 참고할 수 있습니다.",
+        story: "자료를 올리시기 전에 학생 실명·학번·연락처·얼굴 사진 등 개인정보가 포함되지 않았는지 꼭 확인해 주세요.",
+        securityGuide: {
+          title: "설치·실행 시 보안 인증(경고) 해제 방법",
+          steps: [
+            "Windows PC 보호(SmartScreen) 창이 뜰 경우: 왼쪽의 '추가 정보'를 누른 뒤 아래에 나타나는 '실행' 버튼을 클릭합니다.",
+            "다운로드한 파일이 차단될 경우: 파일을 마우스 오른쪽 버튼으로 클릭해 '속성'을 열고, 하단 보안 항목의 '차단 해제'를 체크한 뒤 '확인'을 누릅니다.",
+            "크롬·엣지 다운로드 경고 또는 Google 미확인 앱 안내가 뜰 경우: 다운로드는 '계속(유지)'을 선택하고, Google 인증 화면에서는 왼쪽 아래 '고급' → '이동'을 눌러 진행합니다."
+          ]
+        },
         target: "교사",
         duration: "상시 이용",
         device: "PC · 모바일",
@@ -2059,23 +2099,32 @@
         return `${p.title} ${p.subtitle} ${p.inClass} ${p.problem} ${p.attempt} ${p.result} ${p.story} ${p.code}`.toLowerCase().includes(q);
       });
 
+      const catMap = Object.fromEntries(SITE.categories.map(c => [c.id, c.label]));
       const grid = $("cardGrid");
       grid.innerHTML = list.length
-        ? list.map(p => `
+        ? list.map(p => {
+            const launchUrl = safeHref(p.url);
+            const launchEl = launchUrl
+              ? `<a class="card-btn launch" href="${esc(launchUrl)}" target="_blank" rel="noopener noreferrer" data-launch="1">실행 ↗</a>`
+              : `<button type="button" class="card-btn launch" data-open="${esc(p.id)}">실행</button>`;
+            const catLabel = catMap[p.category] || "프로그램";
+            return `
             <article class="card" tabindex="0" role="button" data-open="${esc(p.id)}" aria-label="${esc(p.title)} 프로그램 안내">
               <div class="card-thumb">${thumbHtml(p.thumb, p.art, p.title)}</div>
               <div class="card-body">
                 <div class="card-meta-row">
-                  <span class="card-code">${esc(p.code)} · 프로그램 안내</span>
+                  <span class="card-code">${esc(p.code)} · ${esc(catLabel)}</span>
                   <span>${esc(p.date)}</span>
                 </div>
                 <h3 class="card-title">${esc(p.title)}</h3>
                 <p class="card-desc">${esc(p.subtitle)}</p>
-                <button type="button" class="card-cta" data-open="${esc(p.id)}">
-                  프로그램 안내 <span class="arrow" aria-hidden="true">→</span>
-                </button>
+                <div class="card-actions">
+                  <button type="button" class="card-btn guide" data-open="${esc(p.id)}">프로그램 안내</button>
+                  ${launchEl}
+                </div>
               </div>
-            </article>`).join("")
+            </article>`;
+          }).join("")
         : `<div class="empty-msg">검색 결과가 없습니다.</div>`;
       bindImageFallbacks(grid);
     }
@@ -2092,7 +2141,13 @@
         ? `<span class="detail-access-note">${p.accessNotes.map(n => `<span>${esc(n)}</span>`).join("")}</span>`
         : "";
       const launchBtnHtml = launchUrl
-        ? `<a class="btn-pill solid" href="${esc(launchUrl)}" target="_blank" rel="noopener noreferrer">바로 실행</a>`
+        ? `<a class="btn-pill solid" href="${esc(launchUrl)}" target="_blank" rel="noopener noreferrer">실행 ↗</a>`
+        : "";
+      const secHtml = (p.securityGuide && Array.isArray(p.securityGuide.steps) && p.securityGuide.steps.length)
+        ? `<div class="security-box">
+            <div class="security-title">🔒 ${esc(p.securityGuide.title || "설치·실행 시 보안 인증 해제 방법")}</div>
+            <ol class="security-steps">${p.securityGuide.steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol>
+          </div>`
         : "";
       const resItems = (p.resources || [])
         .map(r => ({ label: r.label, href: safeHref(r.url) }))
@@ -2103,10 +2158,9 @@
 
       const box = $("detailBox");
       box.innerHTML = `
-        <div class="detail-kicker">${esc(p.code)} · 프로그램 안내</div>
+        <div class="detail-kicker">${esc(p.code)} · ${esc(p.updatedLabel || p.date)}</div>
         <h1 class="detail-title" id="detailModalTitle">${esc(p.title)}</h1>
         <p class="detail-sub">${esc(p.subtitle)}</p>
-        <p class="detail-updated">${esc(p.updatedLabel || p.date)}</p>
         ${inClassHtml}
         <div class="detail-cta">
           <div class="detail-cta-main">
@@ -2132,6 +2186,7 @@
             <p class="story-text">${esc(p.result)}</p>
           </div>
         </div>
+        ${secHtml}
         <button type="button" class="story-more-btn" id="storyMoreBtn" aria-expanded="false">
           <span>만든 이야기 읽기</span>
           <span id="storyMoreArrow" aria-hidden="true">▾</span>
@@ -2171,7 +2226,7 @@
 
       const modal = $("detailModal");
       modal.classList.add("open");
-      modal.scrollTop = 0;
+      $("detailSheet").scrollTop = 0;
       syncScrollLock();
     }
 
@@ -2284,11 +2339,13 @@
     });
 
     $("cardGrid").addEventListener("click", e => {
+      if (e.target.closest("[data-launch]")) return;
       const c = e.target.closest("[data-open]");
       if (c) openDetail(c.dataset.open);
     });
 
     $("cardGrid").addEventListener("keydown", e => {
+      if (e.target.closest("[data-launch]")) return;
       if (e.key !== "Enter" && e.key !== " ") return;
       const c = e.target.closest(".card[data-open]");
       if (c) { e.preventDefault(); openDetail(c.dataset.open); }
